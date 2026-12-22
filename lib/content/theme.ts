@@ -24,6 +24,28 @@ export interface ProjectTheme {
 }
 
 export const caseStudyTheme: Record<string, ProjectTheme> = {
+  "flex-academy": {
+    bg: "#f4f1e8",
+    accent: "#526dff",
+    accentSoft: "#dfe4ff",
+    fillFrom: "#071b14",
+    fillTo: "#3557f4",
+    iconBg: "linear-gradient(135deg, #3557f4, #061811)",
+    mark: "FA",
+    image: "/case-studies/flex-academy/live-hero.webp",
+    imagePosition: "left top",
+  },
+  "clean-ops": {
+    bg: "#e5e0d5",
+    accent: "#5fa890",
+    accentSoft: "#c7d2cb",
+    fillFrom: "#0c2b26",
+    fillTo: "#163d36",
+    iconBg: "linear-gradient(135deg, #163d36, #0c2b26)",
+    mark: "C/O",
+    image: "/case-studies/clean-ops/schedule.webp",
+    imagePosition: "left top",
+  },
   chronicle: {
     bg: "#eef1e9",
     accent: "#2e4a6b",

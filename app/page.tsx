@@ -17,11 +17,14 @@ import ContactCTA from "@/components/ContactCTA";
  *      ops ownership. Leads specifically so the homepage doesn't open on a
  *      university capstone and risk implying that's the most significant
  *      work here.
- *   2. RoomEase — product methodology/evidence. The only fully measured
+ *   2. Clean-Ops: product and AI-enabled engineering, built directly with
+ *      the customer. Its artifact-left row also keeps the image side
+ *      alternating down the list. Added 2026-12-21.
+ *   3. RoomEase — product methodology/evidence. The only fully measured
  *      UX outcome in the set (50% -> 88% usability, controlled testing).
- *   3. Greenhouse — visual/commercial range. The only shipped visual-craft
+ *   4. Greenhouse — visual/commercial range. The only shipped visual-craft
  *      evidence; shows breadth beyond systems and research.
- *   4. Chronicle — technical curiosity. The only independent AI/systems
+ *   5. Chronicle — technical curiosity. The only independent AI/systems
  *      build; closes the list on initiative rather than a resume line.
  *
  * PathPeer moved to AdditionalExperience — real, paid work, but the most
@@ -39,6 +42,7 @@ const featuredOrder: {
   primitive: ProjectIndexItemPrimitive;
 }[] = [
   { slug: "forcen", primitive: "narrative" },
+  { slug: "clean-ops", primitive: "artifact" },
   { slug: "roomease", primitive: "balanced" },
   { slug: "greenhouse", primitive: "artifact" },
   { slug: "chronicle", primitive: "narrative" },
@@ -121,6 +125,11 @@ export default function Home() {
             const facts =
               cs.slug === "forcen"
                 ? cs.metrics
+                : cs.slug === "clean-ops"
+                  ? [
+                      { value: "3–4 days", label: "to a first usable MVP (approx.)" },
+                      { value: "7 of 8", label: "unlocked jobs auto-assigned (synthetic benchmark)" },
+                    ]
                 : cs.slug === "chronicle"
                   ? cs.metrics.filter((m) => m.label.includes("pipeline") || m.label.includes("tests"))
                   : undefined;

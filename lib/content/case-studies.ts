@@ -67,6 +67,184 @@ export interface CaseStudy {
 
 const caseStudiesData: CaseStudy[] = [
   {
+    slug: "clean-ops",
+    category: "systems",
+    entryType: "independent-project",
+    caseStudyType: "technical",
+    tier: "featured",
+    title: "Turning texts, screenshots, and memory into a weekly cleaning schedule",
+    company: "Clean-Ops",
+    role: "Product and full-stack engineering, sole builder",
+    timeframe: "2026 · First usable MVP in about 3–4 days, then iterated",
+    heroMedia: {
+      src: "/case-studies/clean-ops/card.webp",
+      alt: "Clean-Ops weekly schedule with synthetic data: ten jobs, nine assigned, one needing attention, and a written reason for an assignment",
+      position: "center",
+    },
+    oneLiner:
+      "Each week, a cleaning manager had to piece together his team's schedule from texts, calendar screenshots, and staffing rules he kept in his head.",
+    summary:
+      "Worked directly with the owner of a cleaning operation to turn an unwritten weekly process into a mobile-first scheduler that explains its assignments, respects manager overrides, and previews requested changes for approval.",
+    tags: ["Product Discovery", "Scheduling Logic", "Human-in-the-loop"],
+    toolTags: ["React", "TypeScript", "Vite", "Vitest", "Supabase"],
+    artifacts: ["Live demo", "63-second walkthrough", "Public source", "Synthetic data"],
+    metrics: [
+      { value: "3–4 days", label: "to a first usable MVP", qualifier: "Approximate, my delivery estimate" },
+      { value: "7 of 8", label: "unlocked jobs automatically assigned", qualifier: "Synthetic benchmark, not a customer result" },
+      { value: "2 of 2", label: "manager-locked jobs unchanged after a lead was marked absent", qualifier: "Same synthetic benchmark" },
+    ],
+    problem:
+      "Cleaning requests arrived as texts and calendar screenshots. Who could lead a two-bedroom job, which units needed the strongest cleaner, and who was free that week were rules only the manager knew. Each week he rebuilt the plan from all of it by hand.",
+    process: [
+      "Discovery with the owner: turning conversations and real schedule examples into explicit staffing rules.",
+      "Product and interface design for a manager who works from his phone.",
+      "The first usable MVP, built in approximately 3 to 4 days.",
+      "The scheduling engine, assistant, tests, and public demo, plus a reference backend design in Supabase.",
+    ],
+    outcome: [
+      "The fixed scenario has ten jobs. Two are locked as manager choices, leaving eight for the scheduler.",
+      "Seven of those eight were automatically assigned a lead. The eighth had no eligible lead, so it was flagged instead of forced.",
+      "With one lead marked absent, automatic assignments fell to five and open jobs rose to three. Both locked jobs stayed as set.",
+    ],
+    constraints: [
+      "Time saved, adoption, and ease of use with the owner have not been measured yet.",
+      "Ten hand-designed jobs show how the scheduler behaves. They do not establish typical coverage.",
+      "A model-backed interpreter could widen the language the assistant understands, using the same preview and approval steps.",
+    ],
+    decisions: [
+      {
+        decision: "Start with a deterministic assistant.",
+        rationale: "Changes to a team's week need to be predictable and easy to test. Typed actions and approval matter more than open-ended conversation.",
+        alternatives: "Connect a language model from the start.",
+        result: "The assistant handles a defined set of requests. A future model would have to use the same checked actions.",
+      },
+      {
+        decision: "Use an explainable scheduler, not an optimization solver.",
+        rationale: "For a small team, clear rules and a readable reason are more useful than a mathematically optimal plan.",
+        alternatives: "A constraint solver, better suited to larger teams with travel time and labour rules.",
+        result: "Each automatic assignment records a reason, and each unfilled job records a conflict.",
+      },
+      {
+        decision: "Leave the final send to the manager.",
+        rationale: "The team already used one group chat. A prepared message fits that habit without paid messaging infrastructure.",
+        alternatives: "Automated WhatsApp or SMS delivery.",
+        result: "The app drafts the weekly message. The manager reviews it and sends it.",
+      },
+    ],
+    note:
+      "All names, units, rates, and screenshots shown here are synthetic. The public demo runs entirely in the browser. The repository also includes sanitized reference code for private accounts, calendar import, and background scheduling, which the demo does not run.",
+    links: [
+      { label: "Try the live demo", href: "https://kal-a.github.io/clean-ops/" },
+      { label: "Watch the walkthrough", href: "#s-walkthrough" },
+      { label: "Source code", href: "https://github.com/kal-A/clean-ops" },
+    ],
+    atAGlance: [
+      { label: "Customer", value: "The owner and manager of a short-term-rental cleaning team" },
+      { label: "My role", value: "Sole builder: discovery, product design, engineering, and testing" },
+      { label: "How it ran", value: "MVP first, then iterations from the owner's feedback" },
+      { label: "Stack", value: "React, TypeScript, Vite, Vitest, Supabase reference backend" },
+    ],
+  },
+  {
+    slug: "flex-academy",
+    category: "visual",
+    entryType: "independent-project",
+    caseStudyType: "product-ux",
+    tier: "featured",
+    title: "Turning an operator programme into a clear, high-intent conversion journey",
+    company: "Flex Academy · Hiring assessment",
+    role: "Product designer: strategy, UX/UI, prototyping",
+    timeframe: "2026 · Time-boxed design exercise, later refined",
+    heroMedia: {
+      src: "/case-studies/flex-academy/live-hero.webp",
+      alt: "The final Flex Academy desktop landing-page hero",
+      position: "left top",
+    },
+    oneLiner:
+      "A strong operator-led offer needed a landing page that made two different commitments understandable without turning the page into a wall of information.",
+    summary:
+      "Designed a responsive landing page and prototype for Flex Academy, routing early-stage visitors to a webinar and scale-ready operators to a qualified strategy call while translating the programme into a concise operating-system narrative.",
+    tags: ["Conversion UX", "Information Architecture", "Interaction Design"],
+    toolTags: ["Figma", "React", "Next.js", "CSS Motion"],
+    artifacts: ["1440px desktop", "390px mobile", "Three CTA flows", "Motion prototype", "Design notes"],
+    metrics: [
+      { value: "2", label: "primary offer routes designed end to end", qualifier: "Design coverage, not conversion performance" },
+      { value: "3", label: "complete CTA flows including the checklist", qualifier: "CTA, input or handoff, and confirmation" },
+      { value: "1440", label: "desktop design width in pixels" },
+      { value: "390", label: "mobile design width in pixels" },
+    ],
+    problem:
+      "The brief asked one page to communicate an unfamiliar operator programme in seconds, build credibility without supplied testimonials or mentor assets, and support two primary conversions with very different levels of intent. The design needed to feel premium and memorable while keeping the hierarchy deliberate enough that visitors could understand who the programme was for, what they would receive, and which next step matched their stage.",
+    process: [
+      "Reframed the audience around the operational tension shared by 5–30 unit short-term rental founders: every new listing creates more work when the founder is still the system.",
+      "Mapped the page as a persuasion sequence (promise, problem, system handoff, method, founder proof, programme contents, fit filter, FAQ, and final CTA) before styling individual sections.",
+      "Separated the brief's two primary offers by intent: the webinar became the lower-commitment launch route, while the strategy call became the dominant scale route for qualified operators.",
+      "Built complete form, handoff, and confirmation states for the webinar and strategy call, plus a checklist email flow for visitors not ready to talk.",
+      "Iterated spacing, typography, colour hierarchy, section boundaries, and CTA placement in both the Figma prototype and a live motion prototype.",
+    ],
+    outcome: [
+      "Delivered a full-scroll 1440px desktop landing page and two 390px mobile frames covering the hero and method section.",
+      "Documented and prototyped the webinar registration, strategy-call qualification and calendar handoff, and checklist email flows through their confirmation states.",
+      "Created a scroll-led hero transition and restrained section reveals to add the requested wow factor without hiding critical offer information.",
+      "Produced a final-design page in Figma that consolidates responsive frames, CTA flows, motion specification, and design rationale for review.",
+    ],
+    links: [
+      { label: "Live prototype", href: "https://flex-academy-operator-method.kalahsn2003.chatgpt.site/" },
+      { label: "Figma final design", href: "https://www.figma.com/design/wLXhuCgE0HolvOqEzDv0ei/Flex-Academy-%E2%80%94-Landing-Page-Practical?node-id=142-23" },
+      { label: "Figma prototype", href: "https://www.figma.com/proto/wLXhuCgE0HolvOqEzDv0ei/Flex-Academy-%E2%80%94-Landing-Page-Practical?node-id=142-24&p=f&scaling=min-zoom&content-scaling=fixed&page-id=142%3A23" },
+    ],
+    note:
+      "This project was completed as a hiring assessment and is presented as an independent design exercise. It was not commissioned, launched, or validated in production. The brief referenced founder and mentor resources that were not supplied, so publicly available material from The Flex and Base360 was used instead; no testimonials, biographies, or performance metrics were invented.",
+    whatIdImprove:
+      "The next step would be a short comprehension test across both audience states: can a launch-stage visitor find the webinar without mistaking it for the programme, and can a scale-ready operator explain the programme and complete the qualifier without hesitation? I would then test route prominence and form completion before making claims about conversion performance.",
+    snapshot: {
+      challenge: "Explain one operating programme, two primary offers, and a secondary resource without overwhelming the page.",
+      contribution: "Owned the audience framing, information architecture, visual direction, responsive design, CTA flows, and prototypes.",
+      outcome: "A review-ready Figma system and live motion prototype, with every required conversion state represented.",
+      tools: ["Figma", "React", "Next.js", "CSS Motion"],
+    },
+    atAGlance: [
+      { label: "Format", value: "Hiring assessment, later refined" },
+      { label: "Audience", value: "Short-term rental founders operating 5–30 units" },
+      { label: "Core challenge", value: "Two primary offers on one coherent landing page" },
+      { label: "Deliverables", value: "Desktop, mobile, CTA flows, motion concept, design notes" },
+    ],
+    constraints: [
+      "The brief suggested a 6–8 hour exercise; the concept was subsequently refined to resolve layout, responsive, and conversion-flow gaps.",
+      "Two primary conversions had to coexist on one coherent page: webinar registration for the Launch offer and a qualified strategy-call booking for the Scale offer.",
+      "No founder, mentor, member, or testimonial resources arrived from the referenced follow-up email, so credibility had to come from public operator evidence and the clarity of the programme itself.",
+      "The work is a prototype, so success language is limited to design coverage and usability hypotheses rather than business results.",
+    ],
+    decisions: [
+      {
+        decision: "Made the strategy call visually dominant while keeping the webinar as a complete primary route.",
+        rationale:
+          "The page centres on the Scale offer for operators already feeling the operational ceiling, but the brief also requires a distinct Launch conversion. Clear intent labels and repeated routes preserve both without giving every CTA equal visual weight.",
+        alternatives: "Present both offers as equal cards throughout the page, or hide the webinar in a secondary navigation item.",
+        result: "One coherent page with an obvious default action and a lower-commitment route that remains findable and complete.",
+      },
+      {
+        decision: "Used property → system → method as the page's spatial and verbal metaphor.",
+        rationale:
+          "The programme becomes easier to understand when the listing is shown handing off to an operating layer, then to four repeatable chapters. This gives otherwise abstract programme content a visible sequence.",
+        alternatives: "Treat each section as an independent marketing panel with its own visual metaphor.",
+        result: "The narrative progresses from the founder's bottleneck to a concrete operating method instead of reading like a course syllabus.",
+      },
+      {
+        decision: "Built trust before asking for commitment.",
+        rationale:
+          "Founder proof, programme contents, a fit filter, and FAQs appear before the final conversion moment. Form fields are limited to information that helps prepare the call or registration.",
+        alternatives: "Move the strategy-call form directly into the hero or rely on unverified social proof.",
+        result: "The interaction asks for more only after the page has explained what the visitor is opting into and why each field exists.",
+      },
+    ],
+    reflection: [
+      "Brief compliance is part of product quality. Catching the second primary conversion changed the offer architecture, not just the number of buttons on the page.",
+      "Motion can make a long page feel lighter, but it cannot rescue weak hierarchy. The best result came from fixing section boundaries and density first, then adding movement.",
+      "When proof assets are missing, the honest response is to qualify the gap and strengthen the product explanation, not manufacture testimonials or outcomes.",
+    ],
+  },
+  {
     slug: "hera-fertility",
     category: "visual",
     entryType: "internship",
@@ -984,7 +1162,7 @@ const caseStudiesData: CaseStudy[] = [
 // Reverse-chronological display order (most recent first). Course/undated
 // projects (pill-pal) sort last. The two independent, in-progress projects
 // (uwmsa-redesign, cities-of-east) sort after the established work.
-const displayOrder = ["chronicle", "roomease", "forcen", "greenhouse", "informatica", "hera-fertility", "pathpeer", "uwmsa-redesign", "cities-of-east", "uwosp-redesign", "pill-pal"];
+const displayOrder = ["flex-academy", "clean-ops", "chronicle", "roomease", "forcen", "greenhouse", "informatica", "hera-fertility", "pathpeer", "uwmsa-redesign", "cities-of-east", "uwosp-redesign", "pill-pal"];
 
 export const caseStudies: CaseStudy[] = displayOrder
   .map((slug) => caseStudiesData.find((cs) => cs.slug === slug))
