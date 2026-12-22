@@ -17,8 +17,9 @@ import Reveal from "@/components/Reveal";
  * that don't apply, instead of collapsing everything into one flat list.
  *
  * Grouping rationale (unchanged from the pre-filter version):
- *   Systems & Technical  -> the build/ops end: hardware production, an AI-
- *                           systems architecture, a browser-3D atlas.
+ *   Systems & Technical  -> the build/ops end: hardware production, a
+ *                           scheduling product, an AI-systems architecture,
+ *                           a browser-3D atlas.
  *   Product & Design     -> things people directly use: fintech and booking
  *                           UX, brand/retail design, app and site redesigns,
  *                           an HCI wearable.
@@ -30,8 +31,8 @@ import Reveal from "@/components/Reveal";
  * self-directed (the capstone, course, and independent projects) is a project.
  */
 const groups: { label: string; slugs: string[] }[] = [
-  { label: "Systems & Technical", slugs: ["forcen", "chronicle", "cities-of-east"] },
-  { label: "Product & Design", slugs: ["roomease", "hera-fertility", "uwmsa-redesign", "greenhouse", "uwosp-redesign", "pill-pal"] },
+  { label: "Systems & Technical", slugs: ["forcen", "clean-ops", "chronicle", "cities-of-east"] },
+  { label: "Product & Design", slugs: ["flex-academy", "roomease", "hera-fertility", "uwmsa-redesign", "greenhouse", "uwosp-redesign", "pill-pal"] },
   { label: "Research & Strategy", slugs: ["pathpeer", "informatica"] },
 ];
 

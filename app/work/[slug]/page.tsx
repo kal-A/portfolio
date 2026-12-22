@@ -11,6 +11,8 @@ import ChronicleCaseStudy from "@/components/case-study/ChronicleCaseStudy";
 import UwmsaRedesignCaseStudy from "@/components/case-study/UwmsaRedesignCaseStudy";
 import CitiesOfEastCaseStudy from "@/components/case-study/CitiesOfEastCaseStudy";
 import UwospRedesignCaseStudy from "@/components/case-study/UwospRedesignCaseStudy";
+import FlexAcademyCaseStudy from "@/components/case-study/FlexAcademyCaseStudy";
+import CleanOpsCaseStudy from "@/components/case-study/CleanOpsCaseStudy";
 
 export function generateStaticParams() {
   return caseStudies.map((cs) => ({ slug: cs.slug }));
@@ -37,5 +39,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   if (cs.slug === "uwmsa-redesign") return <UwmsaRedesignCaseStudy />;
   if (cs.slug === "cities-of-east") return <CitiesOfEastCaseStudy />;
   if (cs.slug === "uwosp-redesign") return <UwospRedesignCaseStudy />;
+  if (cs.slug === "flex-academy") return <FlexAcademyCaseStudy />;
+  if (cs.slug === "clean-ops") return <CleanOpsCaseStudy />;
   notFound();
 }
