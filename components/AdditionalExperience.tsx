@@ -2,20 +2,12 @@ import Link from "next/link";
 import { caseStudies } from "@/lib/content/case-studies";
 
 /**
- * Replaces the old full "Selected Experience" section (decision of record
- * 2026-08-19). Every entry that section listed already has a full case
- * study; three of its five roles (ForceN, Greenhouse, and previously
- * PathPeer) are also shown with full evidence in Selected Work, so a
- * second full-treatment section was mostly the same information restated.
- *
- * This section exists only to name what Selected Work doesn't: the roles
- * not in the featured four. It's deliberately quiet — no numbering, no
- * images, no role/location/date metadata block, a 3-column grid instead of
- * Selected Work's stacked rows — so it reads as a footnote, not a second
- * "Selected Work." Full chronology (all five roles, with dates) lives on
- * /resume, which this section links to rather than duplicates.
+ * The roles without a full row in the homepage's Work experience list, shown
+ * directly beneath it. Deliberately quiet: no numbering, no images, two
+ * columns, so it reads as the rest of the list rather than a second one. Full
+ * chronology with dates lives on /resume, which this links to.
  */
-const additionalSlugs = ["hera-fertility", "informatica", "pathpeer"];
+const additionalSlugs = ["informatica", "hera-fertility"];
 
 export default function AdditionalExperience() {
   const items = additionalSlugs
@@ -24,7 +16,7 @@ export default function AdditionalExperience() {
 
   return (
     <div>
-      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-x-16 gap-y-8 sm:grid-cols-2">
         {items.map((cs) => (
           <div key={cs.slug}>
             <h3

@@ -82,7 +82,7 @@ const caseStudiesData: CaseStudy[] = [
       position: "center",
     },
     oneLiner:
-      "Each week, a cleaning manager pieced together his team's schedule from notes, chats, spreadsheets, Airbnb, and rules he kept in his head. I worked with him to bring it into one dashboard.",
+      "Each week, a cleaning manager pieced together his team's schedule from notes, chats, spreadsheets, Airbnb, and rules he kept in his head. I worked with him to bring it into one dashboard, and he still sends feedback.",
     summary:
       "Worked directly with the owner of a cleaning operation to turn an unwritten weekly process into a mobile-first scheduler that explains its assignments, respects manager overrides, and previews requested changes for approval.",
     tags: ["Product Discovery", "Scheduling Logic", "Human-in-the-loop"],
@@ -107,7 +107,7 @@ const caseStudiesData: CaseStudy[] = [
       "With one lead marked absent, automatic assignments fell to five and open jobs rose to three. Both locked jobs stayed as set.",
     ],
     constraints: [
-      "Time saved, adoption, and ease of use with the owner have not been measured yet.",
+      "The owner still sends feedback and asks to be shown how parts of it work. Time saved, adoption, and ease of use have not been measured yet.",
       "Ten hand-designed jobs show how the scheduler behaves. They do not establish typical coverage.",
       "A model-backed interpreter could widen the language the assistant understands, using the same preview and approval steps.",
     ],
@@ -141,7 +141,7 @@ const caseStudiesData: CaseStudy[] = [
     atAGlance: [
       { label: "Customer", value: "The owner and manager of a short-term-rental cleaning team" },
       { label: "My role", value: "Sole builder: discovery, product design, engineering, and testing" },
-      { label: "How it ran", value: "MVP first, then iterations from the owner's feedback" },
+      { label: "How it ran", value: "MVP first, then iterations from the owner's feedback, which continues" },
       { label: "Stack", value: "React, TypeScript, Vite, Vitest, Supabase reference backend" },
     ],
   },
