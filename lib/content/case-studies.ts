@@ -82,7 +82,7 @@ const caseStudiesData: CaseStudy[] = [
       position: "center",
     },
     oneLiner:
-      "Each week, a cleaning manager had to piece together his team's schedule from texts, calendar screenshots, and staffing rules he kept in his head.",
+      "Each week, a cleaning manager pieced together his team's schedule from notes, chats, spreadsheets, Airbnb, and rules he kept in his head. I worked with him to bring it into one dashboard.",
     summary:
       "Worked directly with the owner of a cleaning operation to turn an unwritten weekly process into a mobile-first scheduler that explains its assignments, respects manager overrides, and previews requested changes for approval.",
     tags: ["Product Discovery", "Scheduling Logic", "Human-in-the-loop"],

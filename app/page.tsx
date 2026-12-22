@@ -17,15 +17,17 @@ import ContactCTA from "@/components/ContactCTA";
  *      ops ownership. Leads specifically so the homepage doesn't open on a
  *      university capstone and risk implying that's the most significant
  *      work here.
- *   2. Clean-Ops: product and AI-enabled engineering, built directly with
- *      the customer. Its artifact-left row also keeps the image side
- *      alternating down the list. Added 2026-12-21.
- *   3. RoomEase — product methodology/evidence. The only fully measured
+ *   2. RoomEase: product methodology/evidence. The only fully measured
  *      UX outcome in the set (50% -> 88% usability, controlled testing).
- *   4. Greenhouse — visual/commercial range. The only shipped visual-craft
+ *   3. Clean-Ops: customer discovery to shipped product. The closest thing
+ *      here to a full PM loop, so the row leads with what the owner's
+ *      feedback changed, not the scheduling benchmark.
+ *   4. Chronicle: AI competency. The only independent AI/systems build.
+ *   5. Greenhouse: visual/commercial range. The only shipped visual-craft
  *      evidence; shows breadth beyond systems and research.
- *   5. Chronicle — technical curiosity. The only independent AI/systems
- *      build; closes the list on initiative rather than a resume line.
+ *
+ * Order updated 2026-12-22 for product design roles with a PM goal. It also
+ * keeps the image side alternating from row 2 down.
  *
  * PathPeer moved to AdditionalExperience — real, paid work, but the most
  * conceptually adjacent to RoomEase (both are "behavioral evidence ->
@@ -42,10 +44,10 @@ const featuredOrder: {
   primitive: ProjectIndexItemPrimitive;
 }[] = [
   { slug: "forcen", primitive: "narrative" },
-  { slug: "clean-ops", primitive: "artifact" },
   { slug: "roomease", primitive: "balanced" },
-  { slug: "greenhouse", primitive: "artifact" },
+  { slug: "clean-ops", primitive: "artifact" },
   { slug: "chronicle", primitive: "narrative" },
+  { slug: "greenhouse", primitive: "artifact" },
 ];
 
 const featured = featuredOrder
@@ -128,7 +130,7 @@ export default function Home() {
                 : cs.slug === "clean-ops"
                   ? [
                       { value: "3–4 days", label: "to a first usable MVP (approx.)" },
-                      { value: "7 of 8", label: "unlocked jobs auto-assigned (synthetic benchmark)" },
+                      { value: "2 jobs, 1 shift", label: "possible after the owner corrected a rule I had misread" },
                     ]
                 : cs.slug === "chronicle"
                   ? cs.metrics.filter((m) => m.label.includes("pipeline") || m.label.includes("tests"))
